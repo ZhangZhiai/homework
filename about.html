@@ -27,7 +27,7 @@
     </a>
     <a href="./index.html#homework">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-      作业 <span class="nav-count">02</span>
+      作业 <span class="nav-count">03</span>
     </a>
     <a href="./archive.html#categories">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg>
@@ -77,21 +77,23 @@
       <div class="avatar" aria-hidden="true">志爱</div>
       <div>
         <h1>张志爱</h1>
-        <p>《人工智能概论》的作业站。两次作业都在这儿：一次是让四个 AI 工具各做一个小游戏，一次是把课上讲的 2–2–1 网络做成能自己训练的页面。点开就能用，不用装别的东西。</p>
+        <p>《人工智能概论》的作业站。三次作业都在这儿：一次是让四个 AI 工具各做一个小游戏，一次是把课上讲的 2–2–1 网络做成能自己训练的页面，还有一次是输入关键词、从噪点里长出水果的画布。点开就能用，不用装别的东西。</p>
       </div>
     </div>
 
     <div class="article-body">
       <h2><span class="num">01</span>这个站</h2>
       <p>站是手写的 HTML、CSS 和原生 JavaScript，没有框架，也没有后端。五六个页面共用一套侧边栏和样式，手机打开会自动收成顶部的导航。部署就是把文件传上去，不需要构建。</p>
+      <p>作业三里的「生成」是我自己写的规则解析加 Canvas 绘制：提示词被拆成主体、数量、颜色、画风、背景几个参数，再按参数画出来，外面套一层从噪点到清晰的渐进动画。它不是扩散模型的复现，页面里也写明了这一点——我想呈现的是「提示词 → 参数 → 像素」这条链路，而不是假装跑了一个大模型。</p>
       <p>作业二里的网络是真的在跑：前向、二元交叉熵、反向传播和 Adam 都写在页面自己的 JS 里，刷新一下就回到初始状态。参数轨迹、决策边界和隐藏层视图也是每轮重新画的。</p>
 
       <h2><span class="num">02</span>AI 在这里做了什么</h2>
-      <p>作业一本身就是关于 AI 工具的：同一个题目交给四个工具，看各自能做到哪一步。这个站和作业二的页面是我用 Trae 写的，它读作业要求、去课程网站抓第 15 节的内容、把训练循环写出来、再按我的反馈改版。</p>
+      <p>作业一本身就是关于 AI 工具的：同一个题目交给四个工具，看各自能做到哪一步。这个站和作业二、作业三的页面是我用 Trae 写的，它读作业要求、去课程网站抓对应章节的内容、把代码写出来、再按我的反馈改版。</p>
       <p>但不是它写完我就信。课程原文我逐条对过，训练数值用 Python 另外算了一遍，页面上的按钮和滑杆也都自己点过。中间还返工过两次：第一版作业二更像实验报告，不好玩，后来才改成现在这个关卡。</p>
 
       <h2><span class="num">03</span>更新记录</h2>
       <ul class="check-list">
+        <li>2026.12.02 · 作业三「提示词画布」上线，全站接入第三次作业。</li>
         <li>2026.11.22 · 个人站上线，作业二 XOR 训练场完成。</li>
         <li>2026.10.08 · 第一次作业：四个 AI 各做一个小游戏，《跃迁者》成品可玩。</li>
       </ul>
@@ -103,7 +105,7 @@
 
     <footer class="site-footer">
       <span>© <span data-year>2026</span> 张志爱 · 人工智能概论课程作业</span>
-      <span><a href="./index.html">首页</a> · <a href="./homework/">作业一</a> · <a href="./homework/mlp.html">作业二</a></span>
+      <span><a href="./index.html">首页</a> · <a href="./homework/">作业一</a> · <a href="./homework/mlp.html">作业二</a> · <a href="./homework/art.html">作业三</a></span>
     </footer>
   </main>
 </div>
