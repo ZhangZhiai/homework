@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>作业三 · 提示词画布：写几个词，让水果从噪点里长出来 | 张志爱的站</title>
-<meta name="description" content="课程第三篇第 24 节 AI 绘画大师：风格迁移、生成与评估。读完之后做了一个能输入关键词生成水果的小游戏，把「提示词 → 参数 → 像素」这条链路摊开来看。" />
+<title>作业三 · 同一张照片，九种画法：把「风格」拆成能执行的规则 | 张志爱的站</title>
+<meta name="description" content="课程第三篇第 24 节 AI 绘画大师：风格迁移、内容与风格的分离、生成与评估。四张照片各做五种处理并排对比，再做一个能上传图片自选画风的试验台，把「风格」拆成看得见的像素操作。" />
 <script>
 (function(){var p=localStorage.getItem('zzl-theme')||'dark';var t=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePref=p;})();
 </script>
@@ -75,38 +75,38 @@
   <main class="content">
     <article>
       <header class="article-head">
-        <div class="kicker">第三次作业 · 2026.12.02</div>
-        <h1>提示词画布：写几个词，让水果从噪点里长出来</h1>
-        <p class="lede">第三篇第 24 节「AI 绘画大师」讲的是风格迁移：把一张图拆成“画什么”和“怎么画”，再把后者的统计挪到前者身上。我读完没有停在“看懂”，而是做了个能上手的小东西——输入几个关键词，画布上从一片噪点里慢慢长出一颗水果。它不是一个真的神经网络，但它把「提示词 → 参数 → 像素」这条链路的每一环都摊在屏幕上。</p>
+        <div class="kicker">第三次作业 · 2026.12.04</div>
+        <h1>同一张照片，九种画法</h1>
+        <p class="lede">第三篇第 24 节「AI 绘画大师」讲的是风格迁移：一张画可以拆成“画了什么”和“怎么画”，后者还能被算出来。我把这句话当成一个可以动手验证的命题——拿四张自己拍的照片，各做五种处理，原图和结果并排摆在一起看；再写一个试验台，你上传自己的图、挑一种画风，就能在同一块画布上把原图和处理结果拉着对比。看懂和做过，中间隔着一整个下午。</p>
         <div class="article-meta">
           <span class="badge game">作业三</span>
-          <span class="tag">风格迁移</span><span class="tag">提示词</span><span class="tag">生成式</span><span class="tag">评估指标</span>
+          <span class="tag">风格迁移</span><span class="tag">纹理与笔触</span><span class="tag">图像处理</span><span class="tag">评估指标</span>
         </div>
       </header>
 
       <div class="grid-3">
         <div class="info-card">
-          <h4>① 写一句话</h4>
-          <p>试试「三颗草莓 油画」「切开的西瓜 水彩」「一串紫葡萄 像素」。每个被认出来的词，都会在右边的参数面板里变成一条具体的数。</p>
+          <h4>① 看四组对照</h4>
+          <p>四张照片 × 五种画法，一共二十张。别急着评“好不好看”，先找哪些东西被处理掉了：一根细枝、一行字、一片瓦。</p>
         </div>
         <div class="info-card">
-          <h4>② 盯住去噪</h4>
-          <p>画面不是直接出现的，是从噪点一步步收敛的。把步数滑杆拉到 8，再看 32 步的同一张图——这就是“采样步数不够会糊”的具体观感。</p>
+          <h4>② 上传自己的图</h4>
+          <p>拖进来，挑画风，拉强度和颗粒。九种画法全在浏览器里算，图片不联网、不上传、刷新就没了。</p>
         </div>
         <div class="info-card">
-          <h4>③ 收图鉴</h4>
-          <p>十二种水果，用名字生成一次就解锁一格。收满之后，你大概也就摸清了哪些词真的有用、哪些词它完全听不见。</p>
+          <h4>③ 拖中间那条线</h4>
+          <p>画布中间的分割线能拖。左边原图、右边结果，同一个位置直接比——滤镜最爱在“整体印象”里藏细节。</p>
         </div>
       </div>
 
       <div class="lab" id="lab">
         <div class="lab-hud">
-          <span class="hud-level"><i class="live"></i> PROMPT-01</span>
+          <span class="hud-level"><i class="live"></i> STYLE-LAB</span>
           <div class="hud-stats">
-            <div class="hud-stat"><span class="k">Step</span><span class="v"><span id="hudStep">00</span><small id="hudStepAll">/16</small></span></div>
-            <div class="hud-stat"><span class="k">词命中</span><span class="v"><span id="hudHit">—</span><small id="hudHitAll"></small></span></div>
-            <div class="hud-stat"><span class="k">图鉴</span><span class="v"><span id="hudDex">00</span><small id="hudDexAll">/12</small></span></div>
-            <div class="hud-stat"><span class="k">种子</span><span class="v" id="hudSeed" style="font-size:12px">#0000</span></div>
+            <div class="hud-stat"><span class="k">画风</span><span class="v" id="hudStyle" style="font-size:12px">—</span></div>
+            <div class="hud-stat"><span class="k">尺寸</span><span class="v" id="hudSize" style="font-size:12px">—</span></div>
+            <div class="hud-stat"><span class="k">强度</span><span class="v"><span id="hudStrength">85</span><small>%</small></span></div>
+            <div class="hud-stat"><span class="k">耗时</span><span class="v" id="hudTime" style="font-size:12px">—</span></div>
             <div class="hud-stat"><span class="k">状态</span><span class="v" id="hudState" style="font-size:12px">待机</span></div>
           </div>
         </div>
@@ -114,67 +114,59 @@
 
         <div class="lab-body">
           <div class="arena-col">
-            <div class="prompt-row">
-              <input id="promptInput" type="text" autocomplete="off" spellcheck="false"
-                     placeholder="例如：三颗草莓 油画" aria-label="输入提示词" />
-              <button class="btn primary" id="btnGen" type="button">生成</button>
+            <div class="canvas-frame" id="canvasFrame">
+              <canvas id="cvBefore" width="900" height="640" aria-label="原图"></canvas>
+              <div class="cv-layer" id="cmpLayer"><canvas id="cvAfter" width="900" height="640" aria-label="处理结果"></canvas></div>
+              <div class="cmp-divider" id="cmpDivider"><i></i></div>
+              <span class="cmp-tag left">原图</span>
+              <span class="cmp-tag right" id="cmpTag">结果</span>
+              <div class="drop-hint" id="dropHint">把图片拖到这里<br /><small>或点右侧「选择本地图片」</small></div>
             </div>
-            <div class="prompt-chips" id="promptChips">
-              <button class="chip" type="button" data-prompt="一颗红苹果">一颗红苹果</button>
-              <button class="chip" type="button" data-prompt="三颗草莓 油画">三颗草莓 油画</button>
-              <button class="chip" type="button" data-prompt="切开的西瓜 水彩">切开的西瓜 水彩</button>
-              <button class="chip" type="button" data-prompt="一串紫葡萄 像素">一串紫葡萄 像素</button>
-              <button class="chip" type="button" data-prompt="两个柠檬 素描">两个柠檬 素描</button>
-              <button class="chip" type="button" data-prompt="菠萝 暗色 特写">菠萝 暗色 特写</button>
-            </div>
-
-            <div class="paint-wrap">
-              <canvas id="paint" width="1080" height="1080" aria-label="由提示词生成的水果图"></canvas>
-            </div>
+            <p class="canvas-note" id="canvasNote">拖动中间那条线，左右对比。手机上也可以按住画布左右拖。</p>
           </div>
 
           <div class="side-col">
             <section class="panel-mini">
-              <h4>参数解读 <span>PARAMS</span></h4>
-              <div class="param-list" id="paramList"></div>
+              <h4>图片 <span>INPUT</span></h4>
+              <input type="file" id="fileInput" accept="image/*" hidden />
+              <button class="btn ghost" id="btnPick" type="button" style="width:100%;justify-content:center">选择本地图片</button>
+              <p class="mini-hint">JPG / PNG / WebP。处理全部在这台电脑的浏览器里完成，图片不会离开你的设备。</p>
             </section>
 
             <section class="panel-mini">
-              <h4>提示词 <span>命中 / 落空</span></h4>
-              <div class="tok-list" id="tokList"></div>
+              <h4>画风 <span>STYLE</span></h4>
+              <div class="style-grid" id="styleGrid"></div>
             </section>
 
-            <section class="panel-mini dex-panel">
-              <h4>水果图鉴 <span><button class="mini-link" id="dexReset" type="button">重置</button> <b id="dexCount">0/12</b></span></h4>
-              <div class="dex" id="dex"></div>
+            <section class="panel-mini">
+              <h4>参数 <span>PARAMS</span></h4>
+              <label class="ctl-row">强度
+                <input type="range" id="strengthRange" min="0" max="100" step="5" value="85" />
+                <b id="strengthVal">85</b>
+              </label>
+              <label class="ctl-row">颗粒
+                <input type="range" id="grainRange" min="0" max="100" step="5" value="55" />
+                <b id="grainVal">55</b>
+              </label>
+              <div class="param-list" id="paramList"></div>
             </section>
           </div>
         </div>
 
         <div class="controls">
-          <div class="style-chips" id="styleChips" role="group" aria-label="画风">
-            <button type="button" data-style="real" class="active" aria-pressed="true">写实</button>
-            <button type="button" data-style="oil" aria-pressed="false">油画</button>
-            <button type="button" data-style="water" aria-pressed="false">水彩</button>
-            <button type="button" data-style="pixel" aria-pressed="false">像素</button>
-            <button type="button" data-style="sketch" aria-pressed="false">素描</button>
-          </div>
-          <button class="btn ghost" id="btnSeed" type="button">换种子</button>
-          <button class="btn ghost" id="btnReplay" type="button">↺ 重放去噪</button>
-          <label class="step-control">步数
-            <input type="range" id="stepRange" min="8" max="48" step="8" value="16" />
-            <b id="stepValue">16</b>
-          </label>
+          <div class="sample-strip" id="sampleStrip" role="group" aria-label="示例图片"></div>
+          <button class="btn ghost" id="btnCompare" type="button">按住看原图</button>
+          <button class="btn primary" id="btnDownload" type="button" style="margin-left:auto">下载这张</button>
         </div>
-        <div class="log-strip"><span class="prompt">›</span><span id="genLog">写几个词，按「生成」。</span></div>
+        <div class="log-strip"><span class="prompt">›</span><span id="genLog">先选一张图，再挑个画风。</span></div>
       </div>
-      <noscript><div class="callout warn">画布需要 JavaScript 才能跑起来。请开启后刷新页面。</div></noscript>
+      <noscript><div class="callout warn">试验台需要 JavaScript 才能跑起来。请开启后刷新页面。</div></noscript>
 
       <div class="article-body">
         <h2><span class="num">01</span>这一节其实在讲一次“拆分”</h2>
-        <p>课程这一节先把一张画拆成两半：<strong>内容</strong>是画了什么，<strong>风格</strong>是用什么颜色、纹理和笔触画的。拆开之后，卷积网络里较深层的激活可以拿来约束内容，不同特征平面之间的相关性可以拿来描述纹理和色彩。于是只要不断调整生成图 X，让它靠近内容图 A 的深层表示、也靠近风格图 B 的统计，就能在保住小城的房屋和河岸的同时，把画面换成梵高的笔触。</p>
-        <p>我觉得这一节真正值钱的不是“AI 会画梵高”，而是这句话：<strong>画什么和怎么画，是可分离、可度量、可替换的</strong>。分离了，才能把一张照片的妆容挪到另一张脸上（AI 美颜），才能把一张画的笔触挪到一栋房子上，也才能反过来造出以假乱真的脸（AI 鉴伪）。</p>
-        <div class="quote">课程还专门提醒了一句：这是一种<b>可计算的风格表示</b>，并不等同于理解整幅作品的审美意义。我把这句话记在了下面所有实验的抬头。</div>
+        <p>课程先把一张画拆成两半：<strong>内容</strong>是画了什么，<strong>风格</strong>是用什么颜色、纹理和笔触画的。拆开之后，卷积网络里较深层的激活可以拿来约束内容，不同特征平面之间的相关性可以拿来描述纹理和色彩。于是只要不断调整生成图 X，让它靠近内容图 A 的深层表示、也靠近风格图 B 的统计，就能在保住小城的房屋和河岸的同时，把画面换成梵高的笔触。</p>
+        <p>我觉得这一节真正值钱的不是“AI 会画梵高”，而是这句话：<strong>画什么和怎么画，是可分离、可度量、可替换的</strong>。分离了，才能把一张照片的妆容挪到另一张脸上（AI 美颜），才能修被覆盖的古画，也才能反过来造出以假乱真的脸（AI 鉴伪）。同一个“拆分”，往哪边用，是人的事。</p>
+        <div class="quote">课程专门提醒了一句：这是一种<b>可计算的风格表示</b>，并不等同于理解整幅作品的审美意义。我把这句话记在了下面所有实验的抬头——因为做完这一页，我更确信它是对的。</div>
 
         <h2><span class="num">02</span>三个数字，说明“分开”是可以量出来的</h2>
         <p>拆得开，就得能分别打分，否则你没法说一次风格迁移是“保住了内容但风格没到位”，还是反过来。课程给的是三个指标：<strong>LPIPS</strong> 比内容距离，<strong>FID</strong> 比风格分布距离，<strong>ArtFID</strong> 把两者合起来。都是越低越好。</p>
@@ -186,42 +178,119 @@
           </tbody>
         </table>
         <p>这张表我第一遍读的时候读错了。我以为 FID 是一个“像不像”的百分比，18 就是“只像 18%”。其实它比的是两批图的特征分布：一批生成的，一批参考画风的。它回答的是“这堆图整体看起来像不像同一种画风”，不是“这张图像那张图几分”。</p>
-        <p>第二遍才注意到更关键的一点：三个数会互相拉扯。风格压得越狠，内容越容易散；内容守得越死，风格就越像贴上去的滤镜。所以表里那点差距（0.03 的 FID）本身说明不了什么，得看它是在什么条件下换来的。</p>
+        <p>第二遍才注意到更关键的一点：三个数会互相拉扯。风格压得越狠，内容越容易散；内容守得越死，风格就越像贴上去的滤镜。所以表里那点差距（0.03 的 FID）本身说明不了什么，得看它是在什么条件下换来的。课程里 2026 年的 StyleGallery 也在这条路上补课：按画面里的对象去对应参考图的区域，别把笔触贴到不相干的物体上——同测试集上 ArtFID 24.536，对比 Attention Distillation 的 26.207。低了一个多点，靠的是“局部对得上”，不是什么玄妙的审美。</p>
 
-        <h2><span class="num">03</span>我的复刻：一个诚实的“假”生成器</h2>
-        <p>上面那个画布是我写的。它没有神经网络，跑的是三步：<strong>解析提示词 → 得到一组参数 → 用 Canvas 画出来</strong>。之所以不做真的扩散模型，一是浏览器里跑不动，二是我更想让人看清中间那一层——真实模型里被藏起来的“条件”，在这里被摆到了台面上。</p>
+        <h2><span class="num">03</span>四张照片，五种画法</h2>
+        <p>下面四组是我自己拍的，每组一张原图加五种处理：素描、油画、水彩、抽象、艺术。做法是图生图——每次都用原图当参考，并在提示里反复强调“保留原始构图与主体、不增加不删除”。<strong>写实那一档我没有单独生成</strong>，因为写实的结果就是原图本身，它就是这条对照组的基线：任何处理都要跟它比，才知道自己丢了什么。</p>
+
+        <figure class="ex-figure">
+          <div class="ex-head"><span class="ex-idx">01</span><h3>仰拍的树：碎叶最考验笔触</h3></div>
+          <div class="ex-grid">
+            <div class="ex-cell"><img src="../assets/examples/p1.jpg" alt="原图：仰拍的树" loading="lazy" /><span class="ex-label">原图 · 写实基线</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p1-sketch.jpg" alt="素描处理" loading="lazy" /><span class="ex-label">素描</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p1-oil.jpg" alt="油画处理" loading="lazy" /><span class="ex-label">油画</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p1-water.jpg" alt="水彩处理" loading="lazy" /><span class="ex-label">水彩</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p1-abstract.jpg" alt="抽象处理" loading="lazy" /><span class="ex-label">抽象</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p1-art.jpg" alt="艺术化处理" loading="lazy" /><span class="ex-label">艺术</span></div>
+          </div>
+          <figcaption>这张图难在“密”。素描版把成千上万片叶子归纳成一簇簇笔痕，远看更像一张照片，近看每一片叶子都不在了；油画版把细枝加粗成条状的颜色，树冠的体积感变强，但枝条的走向被改写；抽象版几乎只剩四块颜色，绿、粉、金、白——反而最能说明“风格就是色彩关系”。</figcaption>
+          <button class="ex-try" type="button" data-src="../assets/examples/p1.jpg">把这张放进试验台 →</button>
+        </figure>
+
+        <figure class="ex-figure">
+          <div class="ex-head"><span class="ex-idx">02</span><h3>海边小镇：直线是照妖镜</h3></div>
+          <div class="ex-grid">
+            <div class="ex-cell"><img src="../assets/examples/p2.jpg" alt="原图：海边小镇" loading="lazy" /><span class="ex-label">原图 · 写实基线</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p2-sketch.jpg" alt="素描处理" loading="lazy" /><span class="ex-label">素描</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p2-oil.jpg" alt="油画处理" loading="lazy" /><span class="ex-label">油画</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p2-water.jpg" alt="水彩处理" loading="lazy" /><span class="ex-label">水彩</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p2-abstract.jpg" alt="抽象处理" loading="lazy" /><span class="ex-label">抽象</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p2-art.jpg" alt="艺术化处理" loading="lazy" /><span class="ex-label">艺术</span></div>
+          </div>
+          <figcaption>建筑是最好用来检查“内容有没有被保住”的东西，因为它有明确的直边和重复结构。素描版把屋顶的天窗和瓦片抹平成一片灰，钟楼的指针也没了；水彩版把岸边的人简化成几个点，这可以接受，但窗前那排栏杆跟着化进墙里；抽象版最狠，房子直接变成色块——可你依然认得出这是那个海湾，因为天空的云、山的轮廓、海的颜色关系还在。这就是“内容”和“细节”不是一回事。</figcaption>
+          <button class="ex-try" type="button" data-src="../assets/examples/p2.jpg">把这张放进试验台 →</button>
+        </figure>
+
+        <figure class="ex-figure">
+          <div class="ex-head"><span class="ex-idx">03</span><h3>写春联的摊子：风格压过头，先死的是文字</h3></div>
+          <div class="ex-grid">
+            <div class="ex-cell"><img src="../assets/examples/p3.jpg" alt="原图：写春联的摊子" loading="lazy" /><span class="ex-label">原图 · 写实基线</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p3-sketch.jpg" alt="素描处理" loading="lazy" /><span class="ex-label">素描</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p3-oil.jpg" alt="油画处理" loading="lazy" /><span class="ex-label">油画</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p3-water.jpg" alt="水彩处理" loading="lazy" /><span class="ex-label">水彩</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p3-abstract.jpg" alt="抽象处理" loading="lazy" /><span class="ex-label">抽象</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p3-art.jpg" alt="艺术化处理" loading="lazy" /><span class="ex-label">艺术</span></div>
+          </div>
+          <figcaption>这是四组里最难的一张，因为它的信息密度全在字上。素描版为了让字迹可辨，我把提示词里“保留字迹”写了两遍，效果确实保住了大半；但抽象版一旦把红金色块合并，“佳年顺景好运”就揉成了红金一片——还能看出这里曾经有字，却读不出来。我盯着这张想了很久：<strong>我们说的“风格很强”，很多时候是“它把不重要的东西吃掉了”</strong>；而当画面里几乎没有不重要的东西时，风格一强，信息就死。</figcaption>
+          <button class="ex-try" type="button" data-src="../assets/examples/p3.jpg">把这张放进试验台 →</button>
+        </figure>
+
+        <figure class="ex-figure">
+          <div class="ex-head"><span class="ex-idx">04</span><h3>雪后的林间小径：高光几乎全是白的</h3></div>
+          <div class="ex-grid">
+            <div class="ex-cell"><img src="../assets/examples/p4.jpg" alt="原图：雪后林间小径" loading="lazy" /><span class="ex-label">原图 · 写实基线</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p4-sketch.jpg" alt="素描处理" loading="lazy" /><span class="ex-label">素描</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p4-oil.jpg" alt="油画处理" loading="lazy" /><span class="ex-label">油画</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p4-water.jpg" alt="水彩处理" loading="lazy" /><span class="ex-label">水彩</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p4-abstract.jpg" alt="抽象处理" loading="lazy" /><span class="ex-label">抽象</span></div>
+            <div class="ex-cell"><img src="../assets/examples/p4-art.jpg" alt="艺术化处理" loading="lazy" /><span class="ex-label">艺术</span></div>
+          </div>
+          <figcaption>雪景的亮度几乎顶到白，可用的层次很少。素描版只能靠投影和阴影线撑住结构，栅栏的菱形网格画得比我预想的准；水彩版大面积留白，栅栏被水痕吃掉一半，但那种“冷”的感觉对了；抽象版反倒最有张力——因为它本来就只有黑白蓝三种关系，去掉细节不影响它成立。同一套处理，在四张图上表现完全不同，这件事本身就说明：<strong>风格迁移不是“加上一层滤镜”，而是先读这张图能承受多少。</strong></figcaption>
+          <button class="ex-try" type="button" data-src="../assets/examples/p4.jpg">把这张放进试验台 →</button>
+        </figure>
+
+        <div class="callout">说清楚一件事，免得误会：上面这二十张是<strong>图生图</strong>（生成式模型看过原图后重画），下面试验台里的九种画风是<strong>我自己写的像素算法</strong>。前者能给我惊喜，后者只能给我可预期。把两者放在同一页，是因为课程里那个“拆分”值得两边都看一眼。</div>
+
+        <h2><span class="num">04</span>把“风格”做成能执行的规则</h2>
+        <p>试验台没有神经网络。它做的事很土：把你的图读成像素，然后按一套规则改这些像素。九种画风，九套规则：</p>
+        <table class="data">
+          <thead><tr><th>画风</th><th>实际做了什么</th><th>代价</th></tr></thead>
+          <tbody>
+            <tr><td><strong>写实</strong></td><td>对比度与饱和度小幅提升</td><td>几乎没有，所以最像“没处理”</td></tr>
+            <tr><td>素描</td><td>灰度 → 反相模糊 → 颜色减淡合成，再叠纸纹与边缘线</td><td>暗部容易糊成一片，细节只靠线条密度表达</td></tr>
+            <tr><td>油画</td><td>Kuwahara 保边平滑：每个像素在四个象限里挑方差最小的那块取平均</td><td>慢；细线会“抱团”消失，小字必死</td></tr>
+            <tr><td>水彩</td><td>提亮 + 色彩分级 + 湿边加深 + 纸纹颗粒</td><td>高光溢出，暗部发灰，边缘变软</td></tr>
+            <tr><td>抽象</td><td>块状降采样成色块，再推色相、拉对比</td><td>可读性最先牺牲，文字和网格保不住</td></tr>
+            <tr><td>艺术</td><td>亮度映射到一条渐变（双色调），加泛光与颗粒</td><td>只换颜色关系，不动结构——所以最安全，也最像滤镜</td></tr>
+            <tr><td>海报</td><td>色阶压缩 + 边缘描边</td><td>色带明显，渐变变成台阶</td></tr>
+            <tr><td>像素</td><td>降采样后不放回平滑，直接放大</td><td>细节按格丢掉</td></tr>
+            <tr><td>霓虹</td><td>Sobel 取边缘，暗底上按边缘发光</td><td>只剩轮廓，颜色全丢</td></tr>
+          </tbody>
+        </table>
+        <p>两个参数其实就是这门课里那个“权重”的土办法。<strong>强度</strong>是把结果和原图按比例混合——0% 是原图，100% 是纯处理，中间就是逐像素的线性插值；这跟 AdaIN 里可以按比例混合两种风格，是同一个思路。课程里说到“调整两个风格的比例”，我当时以为是件很抽象的事，自己动手调了一次才明白：所谓比例，最后就是<strong>在每个像素上问一句“你要信原图多少”</strong>。<strong>颗粒</strong>控制纸纹和噪声的幅度，素描、水彩、艺术三档对它最敏感，其余几档基本无感。</p>
         <div class="formula">
-“三颗草莓 油画”<br />
-&nbsp;&nbsp;→ 主体 strawberry · 数量 3 · 风格 oil · 步数 16 · 种子 #7A3F<br />
-&nbsp;&nbsp;→ 三颗果体按 3 点布局 → 果体渐变 + 笔触纹理 → 逐帧去噪合成
+“一张照片 选油画 强度 85”<br />
+&nbsp;&nbsp;→ 缩放到 980px 以内 · 读成 ImageData<br />
+&nbsp;&nbsp;→ Kuwahara 保边平滑（半径 3）→ 叠画布纹理 → 略提饱和<br />
+&nbsp;&nbsp;→ 按 85% 与原图线性混合 → 写回画布<br />
+&nbsp;&nbsp;<span class="cm">// 没有“油画”这个概念，只有一串算子</span>
         </div>
-        <p>它暴露的毛病，和真模型是同一类：</p>
-        <ul>
-          <li><strong>提示词只被部分理解。</strong>写“阳光下的一颗很甜的桃子”，主体和数量它懂，“阳光下”“很甜”直接掉在地上。右侧那排灰色的词就是落空的部分，HUD 里那个「词命中」就是被吃掉的字符占比。</li>
-          <li><strong>参数是离散的，画面是连续的。</strong>“红”被我映射到 hue 2，“粉”是 336，中间那段没人管。真模型里这种“词到方向”的映射是靠图文配对学出来的，但“一个词只对应一个方向”这件事，本质上一样粗暴。</li>
-          <li><strong>种子决定细节。</strong>同一句话、同一步数，只换种子，果子的倾斜角度、高光位置、大小都会变。这就是“同一提示词出四张图”的机制来源。</li>
-        </ul>
-        <p>这里要说清楚：它是一张<strong>示意图</strong>，不是生成模型的复现。我把它标明，是因为课程里那句“推测性的呈现不能当作真实”同样适用于我自己的页面。</p>
+        <p>这正是它和真模型最大的差别。真模型的“油画”是从几万张 WikiArt 里学来的统计，它见过我没见过的组合；我的“油画”是我读完成课程后，把它翻译成的几个循环。所以我的结果永远可预测，永远不会出错，也永远不会让我惊讶——<strong>可预测，是规则的优点，也是规则的边界</strong>。</p>
 
-        <h2><span class="num">04</span>图鉴：哪些词真的有用</h2>
-        <p>十二个水果收下来，规律比我预想的清楚：</p>
-        <ul>
-          <li><strong>名词最硬。</strong>“草莓”“西瓜”几乎百分百命中，而且直接决定轮廓。</li>
-          <li><strong>量词和介词短语半硬。</strong>“三颗”“切开”有用，因为它能被翻译成布局和剖面；“一盘”“很甜”就没地方放。</li>
-          <li><strong>形容词最虚。</strong>“好吃”“新鲜”“阳光下”在这一层完全没有落点。这不是我的解析器偷懒，而是这类词本来就没有对应的像素参数——它需要一个被训练出来的语义空间来接。</li>
-          <li><strong>风格词改的是“表面”。</strong>同一颗草莓切到油画、水彩、素描，轮廓不动，动的全是笔触和明暗。这恰好是风格迁移的定义，也是它最容易被误用成滤镜的原因。</li>
-        </ul>
-        <p>还有一个我自己按着玩的对照：同一句话，步数 8 和 32。8 步那张果子边缘发软、整体像隔了一层薄雾，32 步就干净了——我特意把“步数不够”的代价画得比真实模型夸张一点，否则在这个尺度上根本看不出来。这和扩散模型“步数换质量、步数换时间”的取舍是一回事，只是我把代价压到了几十毫秒。</p>
-
-        <h2><span class="num">05</span>评估：为什么“好看”没法只用一个分数</h2>
+        <h2><span class="num">05</span>为什么“好看”不能只用一个分数</h2>
         <p>课程里有两段我反复看了几遍。一段是三张看似真实的人脸，可能只有一张来自相机；另一段是被覆盖的画——X 光能揭示形状，但给它上色只是<strong>推测性的呈现</strong>，不能当作原画的真实色彩。</p>
-        <p>这两段讲的其实是同一件事：<strong>生成质量和真实性是两件事</strong>。指标能量“像不像这种画风”，量不了“这是不是真的”。所以 2026 年的 StyleGallery 还得回头去修一个很基础的问题：按画面里的对象去对应参考图的区域，别把笔触贴到不相干的物体上。这说明风格迁移到今天，仍然在跟“局部对应”这种笨功夫较劲。</p>
-        <p>我的图鉴也算一种评估，但它只测一件事：我能不能用词把它复现出来。它测不了好看，也测不了像不像真水果。真要做，得拿 LPIPS 那样成对的指标去比——而我这里连“参考图”都没有。</p>
+        <p>这两段讲的其实是同一件事：<strong>生成质量和真实性是两件事</strong>。指标能量“像不像这种画风”，量不了“这是不是真的”。所以我这四组对照，也没法用一个分数概括：素描那张“内容保住了但细节没了”，抽象那张“细节全没了但气氛还在”，谁更好？这取决于你拿它干什么——做插图，抽象那张更好用；做记录，素描那张至少还留着结构。</p>
+        <p>我能诚实地说的是：这四组里我最不满意的是第三组的抽象版，因为它把字吃掉了；最满意的是第四组的抽象版，因为它把“冷”保住了。<strong>同一个算法、同一个强度，评价却相反</strong>——这说明评估从来不是给算法打的分，是给“用途”打的分。</p>
 
-        <h2><span class="num">06</span>用完之后的想法</h2>
-        <p>最大的改变是我对“提示词”的态度。以前我会觉得提示词是玄学，写完只能靠运气等结果；现在我更愿意把它读成一张参数表：<strong>主体、数量、构图、风格、细节</strong>，每一层都有它能吃下的词，也有它吃不下的词。写不进去的部分，不是模型不听话，是那一层根本没有对应的输入。</p>
-        <p>第二点关于“生成不是理解”。这个画布之所以能画出草莓，是因为我写了草莓的绘制逻辑；真的扩散模型之所以能画出草莓，是因为它见过太多草莓的像素。两条路都没有“草莓是酸的”这件事。理解了这一点，就不太会被一张很像的图吓到，也不太会指望它替你做判断。</p>
-        <p class="muted">风格迁移、GAN、扩散与评估指标的说法来自课程第三篇第 24 节；画布的解析规则、绘制和去噪动画都是我在这个页面里现写的。所有计算都在浏览器本地完成，刷新即可重来。</p>
+        <h2><span class="num">06</span>用完之后，还剩几个没答案的问题</h2>
+        <ul>
+          <li><strong>如果风格只是一组统计量，“学习某人”和“拿走某人”差在哪？</strong>我的试验台里没有这个问题，因为它不懂风格；但真模型懂——它懂到可以复刻一位在世画家的笔触。技术上说这是统计，伦理上说这是署名。</li>
+          <li><strong>图片去哪了？</strong>这个页面的答案是：没去哪。全部在你的浏览器里算，关掉就没了，这也是我坚持不用在线接口的原因。但市面上大多数“一键变油画”不是这样，你上传的图会留在别人的服务器上。同一句“AI 帮你处理”，背后是两套完全不同的数据关系。</li>
+          <li><strong>LPIPS 高、FID 低，算成功还是失败？</strong>指标只给数，不给判决。谁定权重，谁就在定“什么叫好”。</li>
+          <li><strong>一张照片被处理成油画之后，它还是“那张照片”吗？</strong>如果它出现在新闻里，答案就不能只是“好看”。这也是课程里“推测性的呈现”那句话的分量：能算出来，不等于能当成事实。</li>
+          <li><strong>为什么强度一拉到 100%，最先坏掉的总是文字和细节？</strong>我猜是因为风格和信息抢的是同一块像素——纹理要覆盖，信息要保留。这个猜想我没有验证，先记在这。</li>
+        </ul>
+
+        <h2><span class="num">07</span>还可以怎么玩</h2>
+        <p>如果你也想上手，这几个方向比“多生成几张”有意思：</p>
+        <ol>
+          <li>同一张图，强度 30 / 60 / 100 各存一张，排在一起看“风格”是怎么一点点盖住“内容”的。</li>
+          <li>拿一张插画当输入，再拿一张照片当输入，同一个画风跑两遍——你会发现算法对“干净的画面”和“杂乱的画面”态度完全不同。</li>
+          <li>把颗粒从 0 拉到 100，看纸纹是怎么从“脏”变成“有质感”的。</li>
+          <li>用手机拍一张写着字的纸，试素描和抽象：字会告诉你，哪一种处理真的在“保内容”。</li>
+          <li>如果你想看真模型的上限，把同一张图丢进任意图生图工具，用“保留构图”当约束——然后回来对比这里的九种，你就知道“学出来的风格”和“写出来的规则”差在哪一层。</li>
+        </ol>
+        <p class="muted">风格迁移、内容与风格的分离、LPIPS / FID / ArtFID、StyleGallery 与“推测性的呈现”等说法来自课程第三篇第 24 节；四组示例图是我用图生图在“不改变构图与主体”的约束下生成的，试验台里的九种画风与全部参数是我在这个页面里现写的 Canvas 算法。所有处理都在浏览器本地完成，不上传、不留存，刷新即可重来。</p>
       </div>
 
       <div class="article-foot">
@@ -237,6 +306,6 @@
   </main>
 </div>
 <script src="../assets/site.js"></script>
-<script src="../assets/art.js"></script>
+<script src="../assets/paintlab.js"></script>
 </body>
 </html>
