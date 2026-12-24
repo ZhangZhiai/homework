@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>张志爱的站 · 人工智能概论作业</title>
-<meta name="description" content="张志爱的个人站：人工智能概论课程作业。作业一是让四个 AI 工具各做一个小游戏，作业二是一个可以亲手训练的 MLP 页面，作业三是同一张照片的九种画法——四组原图与处理结果并排对照，外加一个能上传图片、自选画风的风格试验台。" />
+<meta name="description" content="张志爱的个人站：人工智能概论课程作业。作业一是让四个 AI 工具各做一个小游戏，作业二是一个可以亲手训练的 MLP 页面，作业三是同一张照片的九种画法，作业三 2.0 是 AI 鉴伪：深度伪造的两类造法、图片鉴伪线索与数字水印。" />
 <script>
 (function(){
   var p = localStorage.getItem('zzl-theme') || 'dark';
@@ -32,7 +32,7 @@
     </a>
     <a href="./index.html#homework">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-      作业 <span class="nav-count">03</span>
+      作业 <span class="nav-count">04</span>
     </a>
     <a href="./archive.html#categories">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg>
@@ -81,10 +81,10 @@
     <header class="home-head">
       <div class="kicker">人工智能概论 · 2026</div>
       <h1>张志爱的站</h1>
-      <p>这门课的三次作业都放在这里。第一次是让四个 AI 工具各做一个小游戏，我把它们放在一起比了比；第二次是把课上的 2–2–1 网络做成一个能自己上手训练的页面；第三次是关于「AI 绘画大师」，我拿四张自己拍的照片各做五种处理、原图与结果并排摆着看，再写了一个能上传图片、自选画风、拖分割线对比的试验台。都做成了能直接点开玩的样子。</p>
+      <p>这门课的作业都放在这里。第一次是让四个 AI 工具各做一个小游戏，我把它们放在一起比了比；第二次是把课上的 2–2–1 网络做成一个能自己上手训练的页面；第三次是关于「AI 绘画大师」，拿四张自己拍的照片各做五种处理、原图与结果并排摆着看；后来又补了一篇 AI 鉴伪：从深度伪造的两段案例说起，拆两类换脸视频的造法，再看图片鉴伪线索和数字水印。都做成了能直接点开看的样子。</p>
       <div class="home-meta">
-        <span class="pill"><span class="dot"></span>3 次作业</span>
-        <span class="pill">更新于 <b>2026.12.04</b></span>
+        <span class="pill"><span class="dot"></span>4 次作业</span>
+        <span class="pill">更新于 <b>2026.12.24</b></span>
       </div>
     </header>
 
@@ -92,10 +92,23 @@
 
     <div class="section-head" id="homework">
       <h2>作业</h2>
-      <span>3 篇</span>
+      <span>4 篇</span>
     </div>
 
     <div class="post-list">
+      <a class="post-card" href="./homework/deepfake.html" data-search="作业三 2.0 AI鉴伪 深度伪造 deepfake 换脸 模型仿拍 实时替换 对口型 图片鉴伪 数字水印 可见水印 空间域 频域 内容凭证 投资诈骗 诋毁造谣 李家超 奥巴马">
+        <div class="post-top">
+          <span class="badge game">作业三</span>
+          <span class="post-date">2026.12.24</span>
+        </div>
+        <h3>深度伪造来了，鉴伪为什么不能只靠一双眼睛</h3>
+        <p>第 25 节 AI 鉴伪：从冒充名人的投资诈骗视频和“奥巴马被捕”AI 影片说起，拆两类换脸视频的造法——一张照片模型仿拍、实时替换对口型；再看图片鉴伪的简单线索与原始文件线索、数字水印的分类做法，以及鉴伪为什么要从源头制约生成技术。</p>
+        <div class="post-tags">
+          <span class="tag">深度伪造</span><span class="tag">AI 鉴伪</span><span class="tag">数字水印</span>
+        </div>
+        <span class="post-arrow">→</span>
+      </a>
+
       <a class="post-card" href="./homework/art.html" data-search="作业三 同一张照片 九种画法 风格迁移 笔触 纹理 素描 油画 水彩 抽象 艺术 写实 图像处理 风格试验台 上传图片 对比 LPIPS FID ArtFID 评估">
         <div class="post-top">
           <span class="badge game">作业三</span>
@@ -140,9 +153,10 @@
       <section>
         <div class="section-head" style="margin-top:0">
           <h2>最近更新</h2>
-          <span>5 条</span>
+          <span>6 条</span>
         </div>
         <ul class="mini-list">
+          <li><a href="./homework/deepfake.html"><span>AI 鉴伪：深度伪造的两类造法、鉴伪线索与数字水印</span><time>12.24</time></a></li>
           <li><a href="./homework/art.html"><span>同一张照片，九种画法：四组对照与风格试验台</span><time>12.04</time></a></li>
           <li><a href="./homework/mlp.html"><span>XOR 训练场：MLP 学习参数的实现与可视化</span><time>11.22</time></a></li>
           <li><a href="./homework/"><span>第 1 次作业 · 让四个 AI 各做一个小游戏</span><time>10.08</time></a></li>
@@ -153,9 +167,12 @@
       <section>
         <div class="section-head" style="margin-top:0">
           <h2>标签</h2>
-          <span>9 个</span>
+          <span>12 个</span>
         </div>
         <div class="tag-cloud">
+          <a href="./homework/deepfake.html">深度伪造<span>01</span></a>
+          <a href="./homework/deepfake.html">AI鉴伪<span>01</span></a>
+          <a href="./homework/deepfake.html">数字水印<span>01</span></a>
           <a href="./homework/art.html">风格迁移<span>04</span></a>
           <a href="./homework/art.html">笔触纹理<span>02</span></a>
           <a href="./homework/art.html">图像处理<span>03</span></a>
@@ -171,7 +188,7 @@
 
     <footer class="site-footer">
       <span>© <span data-year>2026</span> 张志爱 · 人工智能概论课程作业</span>
-      <span><a href="./homework/">作业一</a> · <a href="./homework/mlp.html">作业二</a> · <a href="./homework/art.html">作业三</a> · <a href="./about.html">关于</a></span>
+      <span><a href="./homework/">作业一</a> · <a href="./homework/mlp.html">作业二</a> · <a href="./homework/art.html">作业三</a> · <a href="./homework/deepfake.html">作业三 2.0</a> · <a href="./about.html">关于</a></span>
     </footer>
   </main>
 </div>

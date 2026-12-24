@@ -1,0 +1,3 @@
+# Trae 分享包缓存（本地生成，不入库）
+.trae-html-share-packages/
+.screenshots/
