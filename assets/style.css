@@ -679,6 +679,31 @@ table.data tr:hover td{background:var(--panel);}
 .fig-row .fig{margin:0;}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0;}
 .df-video{display:block;width:min(260px,100%);margin:22px auto;border:1px solid var(--line);border-radius:13px;background:var(--code-bg);}
+/* 作业三 · 自制小工具入口卡 */
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 10px;}
+.tool-card{
+  display:flex;flex-direction:column;gap:9px;padding:18px 20px 16px;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  text-decoration:none;border-bottom:1px solid var(--line);
+  transition:border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.tool-card:hover{
+  border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+  background:var(--panel-2);transform:translateY(-2px);
+}
+.tool-card .tool-tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.2px;
+  color:var(--accent);text-transform:uppercase;
+}
+.tool-card b{display:block;font-size:15px;line-height:1.55;color:var(--text-strong);font-weight:700;}
+.tool-card p{margin:0;font-size:13px;line-height:1.8;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;}
+.tool-card .tool-go{
+  margin-top:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tool-card:hover .tool-go{color:var(--accent);}
 @media (max-width:620px){
+  .tool-grid{grid-template-columns:1fr;}
   .fig-row,.duo{grid-template-columns:1fr;}
 }

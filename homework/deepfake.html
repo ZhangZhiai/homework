@@ -253,7 +253,26 @@
 
         <p>四类做法里，可见水印最直观但也最容易被去掉；不可见水印把信息藏进像素或频谱，目的是在内容被二次处理后还能提取；<strong>AI 领域水印和内容凭证更进一步，直接把来源记录随内容一起带出去</strong>，核验时不必只靠猜画面像不像。</p>
 
-        <h2><span class="num">06</span>结论：鉴伪要从源头制约生成技术</h2>
+        <p>看完这些我还是觉得隔了一层，所以照着这一节的思路自己做了两个能直接点开用的东西：一个真的去文件里找标识，一个把“看图猜真假”变成可以练一遍的小游戏。</p>
+
+        <h2><span class="num">06</span>我做了两个能上手的小工具</h2>
+        <div class="tool-grid">
+          <a class="tool-card" href="https://xcnsfwd9b41h.doubao.link/app/app_17n0grsmwtg" target="_blank" rel="noopener">
+            <span class="tool-tag">工具 · 三层证据链</span>
+            <b>AIGC 鉴别台：这张图身上带数字水印吗？</b>
+            <p>上传一张图，浏览器在本地把它拆开：先扫 PNG / JPEG 容器里有没有 AIGC 隐式标识，再读 EXIF 有没有机身与拍摄时间，最后用 39 张样本训练的像素模型给一个概率。豆包自己生成的 12 张图，全部读出了 <code>ContentProducer: doubao</code> 与生成编号。</p>
+            <span class="tool-go">打开鉴别台 →</span>
+          </a>
+          <a class="tool-card" href="https://xcnsfwd9b41h.doubao.link/app/app_17n0gkrcrx0" target="_blank" rel="noopener">
+            <span class="tool-tag">小游戏 · 判断训练</span>
+            <b>真 or 生成：人像真伪辨识挑战</b>
+            <p>10 张人像里 5 张是 AI、5 张是实拍，每次打开顺序都重新打乱。先自己判，再看揭晓时给出的线索：皮肤纹理、发丝边缘、眼镜反光、手指与关节、背景文字、光照是否自洽。判完会给出总分，以及我在这一页里列的六条破绽各自对了几分。</p>
+            <span class="tool-go">开始挑战 →</span>
+          </a>
+        </div>
+        <p class="muted">两个页面的结论都只当线索用：标识一被截图、转码、发进聊天软件就没了，像素模型在 39 张样本上留一验证也只有 87%，还会把磨皮过度的照片误判成 AI。这正好印证了前面说的——鉴伪是分级证据，不是一锤定音的判决。</p>
+
+        <h2><span class="num">07</span>结论：鉴伪要从源头制约生成技术</h2>
         <p>把这一节串起来：深伪已经能骗过一段视频、一群围观者，事后检测却要面对动作模仿、口型同步、压缩转发带来的层层损耗。<strong>单靠“生成之后再鉴定”，防线永远追在伪造后面。</strong></p>
         <p>所以更完整的思路是把鉴伪往前挪：<strong>AI 鉴伪需要对 deepfake 生成技术形成制约，从源头开始约束</strong>——生成侧默认加水印和来源凭证，平台侧留存原始文件与传播记录，核验侧结合原始素材、元数据和人工复核。检测模型是兜底，源头标记才是前提。</p>
 
